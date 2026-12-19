@@ -49,7 +49,38 @@ mats={name:material(name+' supplied character',ROOT/'cast'/f'{name}.png') for na
 bgm={name:material(name+' background',ROOT/'backgrounds'/f'{name}.jpg') for name in ['mist','bellbird','stream','sunrise']}
 mouthmat=solid('Mouth • warm shadow',(0.12,.045,.025))
 tongue=solid('Mouth • warm accent',(.55,.16,.11))
-shadowmat=solid('Contact shadow',(.06,.07,.07),.28)
+# Low-opacity nested ellipses create local ambient occlusion, not a detached body shadow.
+shadowmats=[solid('Foot contact • '+str(i),(.11,.075,.045),alpha) for i,alpha in enumerate((.12,.14,.18,.21))]
+SOLE = {
+ 'Tamu': (1138,(1199,1199),(467.5,729.0),(155,156)),
+ 'Mara': (1162,(1225,1225),(486.0,712.5),(160,161)),
+ 'Zuri': (1374,(1442,1443),(412.0,611.0),(86,86)),
+ 'Kito': (1260,(1437,1437),(422.5,600.0),(89,90)),
+}
+# X,Y are measured at the centre of the painted trail / stone tops in the
+# 1280x720 camera image. Interpolation is in world coordinates.
+SUPPORTS={
+ 'mist': [(0,486),(170,501),(260,514),(420,530),(600,547),(780,559),(960,574),(1280,580)],
+ 'bellbird': [(0,597),(180,586),(360,573),(520,566),(720,552),(920,536),(1100,514),(1280,498)],
+ 'sunrise': [(0,448),(125,464),(260,479),(420,499),(610,521),(800,527),(1000,535),(1280,536)],
+ 'stream.near': [(60,535),(132,525),(205,522),(280,526),(355,535),(425,545)],
+ 'stream.middle': [(448,474),(500,464),(580,458),(660,464),(745,476)],
+}
+def support(profile,x):
+    px=x*100+640
+    pts=SUPPORTS[profile]
+    for (xa,ya),(xb,yb) in zip(pts,pts[1:]):
+        if xa<=px<=xb:return (360-(ya+(yb-ya)*(px-xa)/(xb-xa)))/100
+    return (360-(pts[0][1] if px<pts[0][0] else pts[-1][1]))/100
+# Measured pivots for each exact source leg: hip, knee and ankle centers.
+PIVOTS={
+ 'Tamu': ((475,714),(478,717),(469,727),1045),
+ 'Mara': ((476,715),(493,703),(487,709),1052),
+ 'Zuri': ((459,572),(429,597),(412,610),1180),
+ 'Kito': ((449,576),(437,584),(426,596),1068),
+}
+CONTACT_REPORT=[]
+
 glowmat=solid('Glowing guide light',(1,.66,.13),.45)
 feathermat=solid('Silver feather',(.83,.92,1))
 featherline=solid('Feather shaft',(.45,.58,.64))
@@ -79,7 +110,7 @@ def camera(scene):
     scene.render.image_settings.file_format='FFMPEG';scene.render.ffmpeg.format='MPEG4';scene.render.ffmpeg.codec='H264';scene.render.ffmpeg.constant_rate_factor='HIGH';scene.render.ffmpeg.ffmpeg_preset='GOOD'
 def background(scene,name):
     obj_mesh(scene,name+' • painted environment',[(-6.4,-3.6,-.5),(6.4,-3.6,-.5),(6.4,3.6,-.5),(-6.4,3.6,-.5)],[(0,1,2,3)],bgm[name],[(0,0),(1,0),(1,1),(0,1)])
-def rig(scene,name,height,x,ground,depth=0):
+def rig(scene,name,height,x,ground,depth=0,profile=None):
     d=SPECS[name];scale=height/(d['base']-d['top'])
     def xy(p):return ((p[0]-d['cx'])*scale,(d['base']-p[1])*scale)
     root=empty(scene,name+' • ROOT',(x,ground,depth))
@@ -92,16 +123,42 @@ def rig(scene,name,height,x,ground,depth=0):
         vs=[(xy(p)[0]-X,xy(p)[1]-Y,z) for p in poly]
         us=[(p[0]/d['w'],1-p[1]/d['h']) for p in poly]
         o=obj_mesh(scene,name+' • '+label,vs,[tuple(range(len(vs)-1,-1,-1))],mats[name],us);o.parent=parent;return o
-    # Legs (layer behind torso), independently articulated upper/lower pieces.
+    # Separate hip, knee, ankle and shoe/hoof; the ankle counter-rotates to
+    # hold the sole level during every stance. Ankle targets follow terrain.
     lx,rx,hy=d['hips'];k=d['knee'];foot=d['foot'];legs=[]
+    grounded=name in SOLE
     for j,(xx,bounds) in enumerate([(lx,d['lleg']),(rx,d['rleg'])]):
         a,b=bounds; hip=(xx,hy);knee=(xx,k)
+        # Keep the walking knee and shin joint centred over the actual shoe.
+        if grounded:
+            ay,soles,centres,widths=SOLE[name]
+            hs,ks,axs,k=PIVOTS[name]
+            hip=(hs[j],hy);knee=(ks[j],k);ax=axs[j]
+            xx=ks[j]
+            rest1=math.atan2(knee[0]-hip[0],k-hy)
+            rest2=math.atan2(ax-knee[0],ay-k)
+            L1=math.hypot(knee[0]-hip[0],k-hy)*scale
+            L2=math.hypot(ax-knee[0],ay-k)*scale
         thigh=joint(name+(' • left hip' if j==0 else ' • right hip'),hip,pelvis,z=.002+j*.004)
         shin=joint(name+(' • left knee' if j==0 else ' • right knee'),knee,thigh,hip,z=.004)
-        part('thigh '+str(j),rect(a,hy-60,b,k+14),thigh,hip,z=.003)
-        part('shin and foot '+str(j),rect(a,k-25,b,foot),shin,knee,z=.005)
+        part('thigh '+str(j),rect(a,hy-60,b,k+30),thigh,hip,z=.003)
+        if grounded:
+            ankle=joint(name+(' • left ankle' if j==0 else ' • right ankle'),(ax,ay),shin,knee,z=.007)
+            part('shin '+str(j),rect(a,k-36,b,ay+34),shin,knee,z=.005)
+            part('shoe or hoof '+str(j),rect(a,ay-32,b,foot),ankle,(ax,ay),z=.005)
+            foot_target=empty(scene,name+(' • left sole TARGET' if j==0 else ' • right sole TARGET'),(x,ground,depth))
+            shadows=[]
+            for idx,mat in enumerate(shadowmats):
+                r=(widths[j]*scale/2)*[1.35,1.10,.88,.66][idx]
+                sh=disk(scene,name+' • foot contact '+str(j)+' '+str(idx),r,max(.018,r*.21),mat,loc=(x,ground-.012,depth-.10+idx*.001))
+                shadows.append(sh)
+            # Circular texture around the hinge masks cut edges at the rotation.
+            part('rounded ankle '+str(j),circlepoly(ax,ay,min(widths[j]*.47,55)),ankle,(ax,ay),z=.007)
+            legs.append(dict(hip=thigh,knee=shin,ankle=ankle,offset=(centres[j]-d['cx'])*scale,hipoffset=(hip[0]-d['cx'])*scale,soleoffset=(centres[j]-ax)*scale,hipheight=(d['base']-hy)*scale,L1=L1,L2=L2,rest1=rest1,rest2=rest2,sole=(soles[j]-ay)*scale,target=foot_target,shadows=shadows))
+        else:
+            part('shin and foot '+str(j),rect(a,k-25,b,foot),shin,knee,z=.005)
+            legs.append(dict(hip=thigh,knee=shin))
         part('rounded knee '+str(j),circlepoly(xx,k,min(b-a,110)*.42),shin,knee,z=.006)
-        legs.append((thigh,shin))
     # Upper body texture, arms separate with elbow controls.
     part('body and costume',d['body'],pelvis,z=.04)
     ls,rs,sy=d['shoulder'];le,re=d['elbow'];a0,a1=d['arm'];h0,h1=d['hand']
@@ -134,35 +191,99 @@ def rig(scene,name,height,x,ground,depth=0):
     mouth.scale=(.85,.045,1)
     # Tiny lower lip highlight follows open/close motion.
     lip=disk(scene,name+' • mouth inner',mw*scale*.30,mh*scale*.17,tongue,mouth,(0,-mh*scale*.15,.001))
-    # Soft footprint shadow, stays anchored while the torso bounces.
-    shadow=None if d.get('wings') or d.get('fairy') else disk(scene,name+' • contact shadow',height*.2,height*.026,shadowmat,root,(0,-.014,-.08))
-    return dict(name=name,root=root,pelvis=pelvis,legs=legs,arms=arms,head=head,mouth=mouth,wings=wings,h=height,x=x,g=ground,depth=depth)
+    return dict(name=name,root=root,pelvis=pelvis,legs=legs,arms=arms,head=head,mouth=mouth,wings=wings,h=height,x=x,g=ground,depth=depth,profile=profile)
 def key(obj,frame,rot=None,loc=None,scale=None):
     if rot is not None:obj.rotation_euler.z=math.radians(rot);obj.keyframe_insert('rotation_euler',frame=frame)
     if loc is not None:obj.location=loc;obj.keyframe_insert('location',frame=frame)
     if scale is not None:obj.scale=scale;obj.keyframe_insert('scale',frame=frame)
+def solve_leg(leg,dx,dy,side):
+    L1,L2=leg['L1'],leg['L2']
+    distance=math.hypot(dx,dy)
+    # A grounded rig never relies on clamping a far-away foot.
+    d=min(max(distance,abs(L1-L2)+1e-5),L1+L2-1e-5)
+    a=math.atan2(dx,-dy)+side*math.acos(max(-1,min(1,(d*d+L1*L1-L2*L2)/(2*d*L1))))
+    b=math.atan2(dx-L1*math.sin(a),-(dy+L1*math.cos(a)))-a
+    return a,b,distance
 def animate(r,mode,travel=0,phase=0,who=0):
-    h=r['h'];bird=r['name']=='Pip';fairy=r['name']=='Luma';freq=1.45
+    h=r['h'];bird=r['name']=='Pip';fairy=r['name']=='Luma';flying=bird or fairy
+    period=1.52 if mode in ('step','help') else 1.62
+    stance=.63
+    duration=SECONDS-1/FPS
+    speed=travel/duration
+    errors=[];plant_positions={0:[],1:[]};steps=0;max_error=0
     for f in range(1,END+1):
-        t=(f-1)/FPS;u=t/(SECONDS-1/FPS);p=math.tau*freq*t+phase
+        t=(f-1)/FPS;u=t/duration
+        p=math.tau*(t/period)+phase if not flying else math.tau*1.45*t+phase
         talk=(mode in ('talk','call','sing')) and (who==0 or (int(t/1.5)%2)==(who-1))
         walking=mode in ('walk','step','help')
-        flying=bird or fairy
         xx=r['x']+travel*(u-.5)
-        ground=r['g']
-        if mode=='step':ground+=.12*math.sin(p/2)
-        if flying: ground+=.18*math.sin(t*3+phase)+.22
+        ground=r['g'] if flying else support(r['profile'],xx)
+        if flying:
+            ground+=.18*math.sin(t*3+phase)+.22
         key(r['root'],f,loc=(xx,ground,r['depth']))
-        bounce=(.015*h*abs(math.sin(p)) if walking else .017*h*math.sin(t*3+phase)) + (.04*h*math.sin(p*2) if flying else 0)
-        key(r['pelvis'],f,rot=(4*math.sin(p) if walking else 1.5*math.sin(t*2+phase)),loc=(0,bounce,0))
-        for j,(hip,knee) in enumerate(r['legs']):
-            q=p+j*math.pi
-            # opposite strides, bending at knees and lifting each foot.
-            angle=(19*math.sin(q) if walking else 2*math.sin(t*3+phase+j))
-            bend=(-24*max(0,math.cos(q)) if walking else -3)
-            if flying:angle=(12 if j==0 else -12)+4*math.sin(q);bend=-10
-            key(hip,f,rot=angle)
-            key(knee,f,rot=bend)
+        if flying:
+            bounce=.017*h*math.sin(t*3+phase)+.04*h*math.sin(p*2)
+            key(r['pelvis'],f,rot=1.5*math.sin(t*2+phase),loc=(0,bounce,0))
+            for j,leg in enumerate(r['legs']):
+                q=p+j*math.pi
+                key(leg['hip'],f,rot=(12 if j==0 else -12)+4*math.sin(q))
+                key(leg['knee'],f,rot=-10)
+        else:
+            # World-space foot targets: each stance remains at one exact X/Y
+            # until toe-off, then moves to the next target in a lifted arc.
+            targets=[]
+            for j,leg in enumerate(r['legs']):
+                q=t/period+phase/math.tau+j*.5
+                cycle=math.floor(q);frac=q-cycle
+                if walking:
+                    x0=xx+leg['offset']+speed*period*(stance*.5-frac)
+                    if frac<stance:
+                        fx=x0;lift=0;planted=True
+                        plant_positions[j].append((cycle,fx,support(r['profile'],fx)))
+                    else:
+                        v=(frac-stance)/(1-stance)
+                        fx=x0+speed*period*(v*v*(3-2*v))
+                        lift=(.055*h if mode in ('step','help') else .048*h)*math.sin(math.pi*v)**1.15
+                        planted=False
+                else:
+                    fx=xx+leg['offset'];lift=0;planted=True
+                    plant_positions[j].append((0,fx,support(r['profile'],fx)))
+                surface=support(r['profile'],fx)
+                targets.append((leg,fx,surface,lift,planted))
+            # A small weight shift is driven by the reachable-leg envelope:
+            # drop the torso on the downhill side if needed, never stretch
+            # the knee or let a foot lose its fixed contact.
+            desired=-.005*h-(.005*h*(1-math.cos(2*p)) if walking else .002*h*(1+math.sin(t*2+phase)))
+            upper=desired
+            for leg,fx,surface,lift,planted in targets:
+                dx=fx-leg['soleoffset']-xx-leg['hipoffset']
+                reach=leg['L1']+leg['L2']-.004*h
+                max_drop=math.sqrt(max(.0001,reach*reach-dx*dx))
+                upper=min(upper,surface+lift+leg['sole']+max_drop-ground-leg['hipheight'])
+            bounce=upper
+            key(r['pelvis'],f,rot=0,loc=(0,bounce,0))
+            for j,(leg,fx,surface,lift,planted) in enumerate(targets):
+                dx=fx-leg['soleoffset']-(xx+leg['hipoffset'])
+                dy=surface+lift+leg['sole']-(ground+bounce+leg['hipheight'])
+                # Retain the natural outward curve of the exact reference in
+                # stationary poses. For lateral walking, both knees face ahead.
+                side=1 if walking else (-1 if j==0 else 1)
+                a,b,dist=solve_leg(leg,dx,dy,side)
+                r1=a-leg['rest1'];r2=b+leg['rest1']-leg['rest2']
+                key(leg['hip'],f,rot=math.degrees(r1))
+                key(leg['knee'],f,rot=math.degrees(r2))
+                key(leg['ankle'],f,rot=-math.degrees(r1+r2))
+                key(leg['target'],f,loc=(fx,surface+lift,r['depth']))
+                # Numerical confirmation that transformed ankle/sole equals target.
+                actual_x=xx+leg['hipoffset']+leg['L1']*math.sin(a)+leg['L2']*math.sin(a+b)+leg['soleoffset']
+                actual_y=ground+bounce+leg['hipheight']-leg['L1']*math.cos(a)-leg['L2']*math.cos(a+b)-leg['sole']
+                err=math.hypot(actual_x-fx,actual_y-(surface+lift))*100
+                max_error=max(max_error,err)
+                if planted: errors.append(err)
+                strength=max(.20,1-lift/(.13*h))
+                for idx,sh in enumerate(leg['shadows']):
+                    key(sh,f,loc=(fx,surface-.014,r['depth']-.10+idx*.001),scale=(strength,strength,1))
+            assert any(tg[4] for tg in targets), 'Both feet lost their contact'
         for j,(shoulder,elbow) in enumerate(r['arms']):
             side=1 if j==0 else -1
             q=p+j*math.pi
@@ -190,6 +311,17 @@ def animate(r,mode,travel=0,phase=0,who=0):
         key(r['head'],f,rot=(4*math.sin(q) if walking else 5*math.sin(t*2+phase)+(2.5*math.sin(t*7) if talk else 0)))
         a=(.12+.92*abs(math.sin(t*math.tau*4.6+phase)) if talk else (.12+.26*abs(math.sin(t*math.tau*2+phase)) if mode=='sing' else .045))
         key(r['mouth'],f,scale=(.78+.22*a,a,1))
+    if not flying:
+        drift=0
+        for poses in plant_positions.values():
+            by={}
+            for cycle,fx,fy in poses:
+                if cycle in by: drift=max(drift,math.hypot(fx-by[cycle][0],fy-by[cycle][1])*100)
+                else:by[cycle]=(fx,fy)
+        stats=dict(character=r['name'],terrain=r['profile'],action=mode,planted_frames=len(errors),max_stance_error_px=round(max(errors),6),max_foot_target_error_px=round(max_error,6),max_stance_drift_px=round(drift,6))
+        assert max_error<.1,stats
+        assert drift<.001,stats
+        CONTACT_REPORT.append(stats)
     return r
 def make_feather(scene):
     root=empty(scene,'Silver feather • flutter control',(0,0,.16))
@@ -206,7 +338,7 @@ def make_feather(scene):
 def shot(scene,name,bg,cast):
     scene.name=name;camera(scene);background(scene,bg)
     for j,(n,h,x,g,mode,travel,phase,who) in enumerate(cast):
-        R=rig(scene,n,h,x,g,j*.24)
+        R=rig(scene,n,h,x,g,j*.24,('stream.middle' if n=='Tamu' else 'stream.near') if bg=='stream' else bg)
         animate(R,mode,travel,phase,who)
     scene.frame_set(13)
     scene.render.filepath='//clips/'+name.split(' • ')[0].replace('ACTION ','').replace(' ','_')+'.mp4'
@@ -217,7 +349,7 @@ specs=[
 ("ACTION 02 • Mara Calls","mist",[('Tamu',3.50,-2.0,-2.0,'listen',0,.8,0),('Mara',3.72,1.9,-2.04,'call',0,0,0)]),
 ("ACTION 03 • Listen to the Bellbird","bellbird",[('Tamu',3.38,-1.88,-2.05,'listen',0,0,0),('Mara',3.5,.98,-2.05,'talk',0,1,1),('Pip',1.6,3.87,.3,'sing',.4,1.2,0)]),
 ("ACTION 04 • The Silver Feather","bellbird",[('Tamu',3.40,-1.42,-2.08,'reach',0,0,0),('Mara',3.54,1.63,-2.08,'listen',0,1,0),('Luma',1.58,-4.38,.15,'sing',.65,2,0)]),
-("ACTION 05 • Across the Stepping Stones","stream",[('Tamu',2.8,-2.28,-1.56,'step',3.9,.2,0),('Mara',2.95,.58,-1.5,'help',3.9,1.9,0)]),
+("ACTION 05 • Across the Stepping Stones","stream",[('Tamu',2.50,-.40,-1.56,'step',1.55,.2,0),('Mara',2.94,-3.93,-1.5,'help',1.70,1.9,0)]),
 ("ACTION 06 • The Lesson","sunrise",[('Tamu',3.60,-1.9,-2.0,'talk',0,.6,1),('Mara',3.85,1.92,-2.05,'talk',0,1.4,2)]),
 ("ACTION 07 • Friends on the Trail","sunrise",[('Zuri',3.0,-4.75,-2.05,'walk',1.15,.8,0),('Tamu',2.7,-2.70,-2.05,'walk',1.15,1.8,0),('Mara',2.85,-.42,-2.05,'walk',1.15,0,0),('Kito',3.08,2.04,-2.05,'walk',1.15,.8,0),('Pip',1.45,4.75,.55,'sing',.3,.8,0),('Luma',1.25,3.51,.68,'sing',.25,1.8,0)]),
 ("ACTION 08 • The Friendship Chorus","sunrise",[('Zuri',3.0,-4.75,-2.02,'sing',0,1.4,0),('Tamu',2.70,-2.66,-2.02,'sing',0,0,0),('Mara',2.86,-.37,-2.02,'sing',0,1,0),('Kito',3.1,2.02,-2.05,'sing',0,2,0),('Pip',1.45,4.75,.55,'sing',.3,1.5,0),('Luma',1.25,3.50,.69,'sing',.25,2.2,0)]),
@@ -237,4 +369,5 @@ bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Character_Rigs.blend'))
 bpy.ops.file.make_paths_relative()
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Character_Rigs.blend'))
+(ROOT/'ground_contact_report.json').write_text(json.dumps(CONTACT_REPORT,indent=2))
 print('RIGS_READY',len(bpy.data.scenes),len(bpy.data.objects))

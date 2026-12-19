@@ -1,0 +1,182 @@
+[
+  {
+    "character": "Tamu",
+    "terrain": "mist",
+    "action": "walk",
+    "planted_frames": 137,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Mara",
+    "terrain": "mist",
+    "action": "walk",
+    "planted_frames": 136,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "mist",
+    "action": "listen",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Mara",
+    "terrain": "mist",
+    "action": "call",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "bellbird",
+    "action": "listen",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Mara",
+    "terrain": "bellbird",
+    "action": "talk",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "bellbird",
+    "action": "reach",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Mara",
+    "terrain": "bellbird",
+    "action": "listen",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "stream.middle",
+    "action": "step",
+    "planted_frames": 136,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Mara",
+    "terrain": "stream.near",
+    "action": "help",
+    "planted_frames": 138,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "sunrise",
+    "action": "talk",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Mara",
+    "terrain": "sunrise",
+    "action": "talk",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Zuri",
+    "terrain": "sunrise",
+    "action": "walk",
+    "planted_frames": 136,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "sunrise",
+    "action": "walk",
+    "planted_frames": 135,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Mara",
+    "terrain": "sunrise",
+    "action": "walk",
+    "planted_frames": 137,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Kito",
+    "terrain": "sunrise",
+    "action": "walk",
+    "planted_frames": 136,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0.0
+  },
+  {
+    "character": "Zuri",
+    "terrain": "sunrise",
+    "action": "sing",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Tamu",
+    "terrain": "sunrise",
+    "action": "sing",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Mara",
+    "terrain": "sunrise",
+    "action": "sing",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  },
+  {
+    "character": "Kito",
+    "terrain": "sunrise",
+    "action": "sing",
+    "planted_frames": 216,
+    "max_stance_error_px": 0.0,
+    "max_foot_target_error_px": 0.0,
+    "max_stance_drift_px": 0
+  }
+]

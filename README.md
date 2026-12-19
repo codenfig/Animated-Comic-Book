@@ -1,6 +1,6 @@
 # Listen to the Quiet — Animated Comic Book
 
-An animated story of listening, leadership and friendship in the East African highlands. This version uses the six supplied character designs, with independently animated joints and expressions rather than sliding still panels.
+An animated story of listening, leadership and friendship in the East African highlands. This version uses the six supplied character designs, with independently animated joints and expressions rather than sliding still panels. **Grounded walking revision:** Tamu, Mara, Zuri and Kito now use measured terrain support profiles and two-link inverse kinematics with counter-rotated ankle controls. Each planted foot holds its world position; the swinging foot lifts and advances before landing. Local foot shadows keep contact readable. Pip and Luma remain airborne.
 
 ![The six characters on the mountain at sunrise](cover.jpg)
 
@@ -22,7 +22,7 @@ This reconstructs and SHA-256 verifies the exact original 3 min 26 sec MP4 as `v
 2. Keep the **project** folder and its media subfolders together.
 3. Open `project/Listen_to_the_Quiet_Action.blend` in Blender 4.3 or later.
 4. Press **Home** over the sequencer to fit the timeline, and **Spacebar** to play.
-5. To edit the actual character actions, open `project/Character_Rigs.blend` and select an **ACTION** scene. Each character has separately keyframed hip, knee, shoulder, elbow, head and mouth controls. Pip and Luma have flapping wing controls.
+5. To edit the actual character actions, open `project/Character_Rigs.blend` and select an **ACTION** scene. Each character has separately keyframed hip, knee, ankle, shoulder, elbow, head and mouth controls. Grounded characters also have world-space sole target objects. Pip and Luma have flapping wing controls.
 6. Press **Ctrl+F12** in either file to render its animation. If you modify the action scenes, regenerate the cached action clips before rendering the main timeline.
 
 ### Character cast
@@ -42,7 +42,7 @@ All six use the exact supplied character reference artwork as the basis of their
 2. Mara Calls — expressive mouth and arm movement.
 3. Listen to the Bellbird — head and hand gestures, Pip flaps.
 4. The Silver Feather — Tamu reaches, Luma flies and the feather flutters.
-5. Across the Stepping Stones — hips, knees and elbows animate as they cross.
+5. Across the Stepping Stones — Tamu and Mara walk on separate visible near and middle rock surfaces rather than moving through the water. The subsequent shot advances the story to the far trail.
 6. The Lesson — Tamu and Mara take turns talking and gesturing.
 7. Friends on the Trail — the group walks together; Pip and Luma fly.
 8. The Friendship Chorus — all six perform a cheerful final scene.
@@ -60,7 +60,8 @@ All six use the exact supplied character reference artwork as the basis of their
 | `project/fonts/` | Fonts and license notices |
 | `project/timeline.json` | Shot timing and captions |
 | `project/lyrics.srt` | Subtitle track |
-| `project/build_rigs.py` | Rebuild the articulated rigs |
+| `project/build_rigs.py` | Rebuild the articulated rigs, with terrain support profiles and planted-foot IK |
+| `project/ground_contact_report.json` | Numerical stance and reach checks for each grounded character in each shot |
 | `project/export_poses.py` | Export the evaluated Blender joint transforms |
 | `project/render_action_cache.py` | Rasterize the actual Blender poses to clean action clips |
 | `project/build_timeline.py` | Rebuild the complete video sequencer |
@@ -81,4 +82,4 @@ done
 blender -b --factory-startup --app-template Video_Editing --python build_timeline.py
 ```
 
-The project is a **2.5D articulated character animation**, not a reconstructed volumetric 3D model. The reference designs are preserved as textural cutouts; separate joints and mouth shapes provide actual action. The animated mouth timing and lyric captions are editorial approximations, not phoneme-level lip synchronization. The original voice/music track is unchanged.
+The project is a **2.5D articulated character animation**, not a reconstructed volumetric 3D model. The reference designs are preserved as textural cutouts; separate joints and mouth shapes provide actual action. The grounding is screen-space, based on the painted terrain and reference sole geometry; it is not a 3D terrain collision simulation. The animated mouth timing and lyric captions are editorial approximations, not phoneme-level lip synchronization. The original voice/music track is unchanged.

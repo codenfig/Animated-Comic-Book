@@ -3,10 +3,10 @@ import json,subprocess as sp, tempfile, os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 ROOT=Path(__file__).resolve().parent
-OUTPUT=ROOT.parent/'Listen_to_the_Quiet_Action.mp4'
+OUTPUT=ROOT.parent/'Listen_to_the_Quiet_Grounded.mp4'
 DATA=json.loads((ROOT/'timeline.json').read_text())
 FPS=24
-WORK=ROOT.parent/'action_final_segments'
+WORK=ROOT.parent/'grounded_final_segments'
 WORK.mkdir(exist_ok=True)
 def F(t):return round(t*FPS)
 shots=DATA['shots']
