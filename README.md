@@ -1,39 +1,84 @@
-# Listen to the Quiet – Animated Comic Book
+# Listen to the Quiet — Animated Comic Book
 
-A three-minute illustrated motion comic following Tamu and Mara as they discover the value of listening, kindness, and friendship in the misty mountains.
+An animated story of listening, leadership and friendship in the East African highlands. This version uses the six supplied character designs, with independently animated joints and expressions rather than sliding still panels.
 
-![Listen to the Quiet — opening comic panel](cover.png)
+![The six characters on the mountain at sunrise](cover.jpg)
 
-## Watch the film
+## Watch the movie
 
-[Download the rendered HD music video](video/Listen_to_the_Quiet.mp4).
+[Watch or download the complete 480p viewing copy](video/Listen_to_the_Quiet_Action_Preview.mp4).
 
-- 1280 × 720 pixels, 24 fps
-- Approximately 3 minutes 26 seconds
-- Original supplied soundtrack and lyric captions
-- 30 illustrated shots, animated camera moves, mist and glints
+The original 1280 × 720, 24 fps HD video is stored losslessly in chunks under [video/hd_parts](video/hd_parts) to keep individual uploads manageable. After cloning or downloading the repository, run:
 
-## Edit the Blender project
+```sh
+python video/assemble_video.py
+```
 
-1. Clone this repository (or download the ZIP from GitHub).
-2. Keep the files in the `project/` folder together.
-3. Open `project/Listen_to_the_Quiet.blend` in Blender 4.3 or later.
-4. In the Video Editing workspace, press Home to fit the timeline and Spacebar to preview.
-5. Press Ctrl+F12 (Render > Render Animation) to render the complete animation.
+This reconstructs and SHA-256 verifies the exact original 3 min 26 sec MP4 as `video/Listen_to_the_Quiet_Action.mp4`. The song and captions are included in both video versions.
 
-The project contains the illustrated panels, original song, typefaces, editable text strips, the lyric subtitle file, and the optional Python rebuild script.
+## Open and edit in Blender
+
+1. Clone this repository or download the repository ZIP.
+2. Keep the **project** folder and its media subfolders together.
+3. Open `project/Listen_to_the_Quiet_Action.blend` in Blender 4.3 or later.
+4. Press **Home** over the sequencer to fit the timeline, and **Spacebar** to play.
+5. To edit the actual character actions, open `project/Character_Rigs.blend` and select an **ACTION** scene. Each character has separately keyframed hip, knee, shoulder, elbow, head and mouth controls. Pip and Luma have flapping wing controls.
+6. Press **Ctrl+F12** in either file to render its animation. If you modify the action scenes, regenerate the cached action clips before rendering the main timeline.
+
+### Character cast
+
+- **Tamu** — thoughtful turtle, wearing an indigo shell and explorer's satchel
+- **Mara** — elephant with a red patterned scarf
+- **Pip** — blue-and-white bird with a satchel
+- **Luma** — glowing golden fairy
+- **Zuri** — zebra in turquoise
+- **Kito** — horned antelope in golden clothing
+
+All six use the exact supplied character reference artwork as the basis of their articulated textured cutout rigs.
+
+### Action scenes
+
+1. Across the Mist — Tamu and Mara walk along the mountain trail.
+2. Mara Calls — expressive mouth and arm movement.
+3. Listen to the Bellbird — head and hand gestures, Pip flaps.
+4. The Silver Feather — Tamu reaches, Luma flies and the feather flutters.
+5. Across the Stepping Stones — hips, knees and elbows animate as they cross.
+6. The Lesson — Tamu and Mara take turns talking and gesturing.
+7. Friends on the Trail — the group walks together; Pip and Luma fly.
+8. The Friendship Chorus — all six perform a cheerful final scene.
 
 ## Project structure
 
-- `project/Listen_to_the_Quiet.blend` — editable Blender project
-- `project/art/` — illustrated scenes and graphic overlays
-- `project/audio/` — original supplied track
-- `project/fonts/` — typefaces and license notices
-- `project/lyrics.srt` — lyric captions
-- `project/timeline.json` — shot timeline
-- `project/build_project.py` — optional Blender rebuild script
-- `video/Listen_to_the_Quiet.mp4` — final rendered movie
+| File / folder | Contents |
+| --- | --- |
+| `project/Character_Rigs.blend` | Eight editable animated rig scenes, using the reference artwork |
+| `project/Listen_to_the_Quiet_Action.blend` | Full-song editable Blender video timeline |
+| `project/cast/` | Supplied character references and transparent rig textures |
+| `project/backgrounds/` | Original illustrated mountain environments |
+| `project/timeline_clips/` | Cached 24 fps action clips |
+| `project/audio/` | Original song |
+| `project/fonts/` | Fonts and license notices |
+| `project/timeline.json` | Shot timing and captions |
+| `project/lyrics.srt` | Subtitle track |
+| `project/build_rigs.py` | Rebuild the articulated rigs |
+| `project/export_poses.py` | Export the evaluated Blender joint transforms |
+| `project/render_action_cache.py` | Rasterize the actual Blender poses to clean action clips |
+| `project/build_timeline.py` | Rebuild the complete video sequencer |
+| `project/render_film.py` | Optional fast movie export from the same action timeline |
 
-## Production notes
+## Rebuilding the action cache
 
-The animation uses an illustrated motion-comic style rather than rigged 3D characters. The lyric timing is an editorial approximation and can be adjusted in Blender to align more precisely with the vocals. The font license notices are included in the project.
+With Blender 4.3+, Python with NumPy and Pillow, and FFmpeg available:
+
+```sh
+cd project
+mkdir -p clips timeline_clips
+blender -b Character_Rigs.blend --python export_poses.py
+python render_action_cache.py
+for f in clips/action_*.mp4; do
+  ffmpeg -y -i "$f" -vf fps=24 -c:v libx264 -crf 21 "timeline_clips/$(basename "$f")"
+done
+blender -b --factory-startup --app-template Video_Editing --python build_timeline.py
+```
+
+The project is a **2.5D articulated character animation**, not a reconstructed volumetric 3D model. The reference designs are preserved as textural cutouts; separate joints and mouth shapes provide actual action. The animated mouth timing and lyric captions are editorial approximations, not phoneme-level lip synchronization. The original voice/music track is unchanged.

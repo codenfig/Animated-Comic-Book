@@ -1,0 +1,13 @@
+*.blend[0-9]
+*.blend~
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+project/clips/
+project/action_poses.json
+project/Listen_to_the_Quiet_Action_Render*.mp4
+action_final_segments/
+
+video/Listen_to_the_Quiet_Action.mp4
+video/*.mp4.tmp

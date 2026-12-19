@@ -1,0 +1,257 @@
+{
+  "fps": 24,
+  "duration": 205.92,
+  "shots": [
+    {
+      "start": 0,
+      "end": 6.47,
+      "chapter": "A MOUNTAIN STORY",
+      "lyric": "Listen to the Quiet",
+      "kind": "title",
+      "action": 1,
+      "clip": "timeline_clips/action_01.mp4"
+    },
+    {
+      "start": 6.47,
+      "end": 15.25,
+      "chapter": "THE MIST",
+      "lyric": "Mist is on the mountain and the echoes disagree,",
+      "action": 1,
+      "clip": "timeline_clips/action_01.mp4"
+    },
+    {
+      "start": 15.25,
+      "end": 24.03,
+      "chapter": "THE MIST",
+      "lyric": "Every shouted answer makes it harder now to see.",
+      "action": 2,
+      "clip": "timeline_clips/action_02.mp4"
+    },
+    {
+      "start": 24.03,
+      "end": 29.884,
+      "chapter": "THE QUIET",
+      "lyric": "Listen to the quiet, it has something to say,",
+      "action": 3,
+      "clip": "timeline_clips/action_03.mp4"
+    },
+    {
+      "start": 29.884,
+      "end": 35.738,
+      "chapter": "THE QUIET",
+      "lyric": "Soft little answers can show us the way,",
+      "action": 4,
+      "clip": "timeline_clips/action_04.mp4"
+    },
+    {
+      "start": 35.738,
+      "end": 41.592,
+      "chapter": "THE QUIET",
+      "lyric": "Breathe with the mountain and follow the sound,",
+      "action": 1,
+      "clip": "timeline_clips/action_01.mp4"
+    },
+    {
+      "start": 41.592,
+      "end": 47.446,
+      "chapter": "THE QUIET",
+      "lyric": "Sometimes the smallest clue turns us around,",
+      "action": 4,
+      "clip": "timeline_clips/action_04.mp4"
+    },
+    {
+      "start": 47.446,
+      "end": 53.3,
+      "chapter": "THE QUIET",
+      "lyric": "Listen, and wisdom will come.",
+      "action": 6,
+      "clip": "timeline_clips/action_06.mp4"
+    },
+    {
+      "start": 53.3,
+      "end": 62.08,
+      "chapter": "THE BELLBIRD",
+      "lyric": "Tamu hears a bellbird ringing softly through the gray,",
+      "action": 3,
+      "clip": "timeline_clips/action_03.mp4"
+    },
+    {
+      "start": 62.08,
+      "end": 70.86,
+      "chapter": "THE BELLBIRD",
+      "lyric": "One small silver feather points toward the safer way.",
+      "action": 4,
+      "clip": "timeline_clips/action_04.mp4"
+    },
+    {
+      "start": 70.86,
+      "end": 76.714,
+      "chapter": "THE QUIET",
+      "lyric": "Listen to the quiet, it has something to say,",
+      "action": 3,
+      "clip": "timeline_clips/action_03.mp4"
+    },
+    {
+      "start": 76.714,
+      "end": 82.568,
+      "chapter": "THE QUIET",
+      "lyric": "Soft little answers can show us the way,",
+      "action": 4,
+      "clip": "timeline_clips/action_04.mp4"
+    },
+    {
+      "start": 82.568,
+      "end": 88.422,
+      "chapter": "THE QUIET",
+      "lyric": "Breathe with the mountain and follow the sound,",
+      "action": 1,
+      "clip": "timeline_clips/action_01.mp4"
+    },
+    {
+      "start": 88.422,
+      "end": 94.276,
+      "chapter": "THE QUIET",
+      "lyric": "Sometimes the smallest clue turns us around,",
+      "action": 5,
+      "clip": "timeline_clips/action_05.mp4"
+    },
+    {
+      "start": 94.276,
+      "end": 100.13,
+      "chapter": "THE QUIET",
+      "lyric": "Listen, and wisdom will come.",
+      "action": 7,
+      "clip": "timeline_clips/action_07.mp4"
+    },
+    {
+      "start": 100.13,
+      "end": 108.91,
+      "chapter": "THE STEPPING STONES",
+      "lyric": "Mara stops her calling and can hear the stepping stones,",
+      "action": 5,
+      "clip": "timeline_clips/action_05.mp4"
+    },
+    {
+      "start": 108.91,
+      "end": 117.69,
+      "chapter": "THE STEPPING STONES",
+      "lyric": "Each one sings a different and inviting little tone.",
+      "action": 5,
+      "clip": "timeline_clips/action_05.mp4"
+    },
+    {
+      "start": 117.69,
+      "end": 123.544,
+      "chapter": "THE QUIET",
+      "lyric": "Listen to the quiet, it has something to say,",
+      "action": 3,
+      "clip": "timeline_clips/action_03.mp4"
+    },
+    {
+      "start": 123.544,
+      "end": 129.398,
+      "chapter": "THE QUIET",
+      "lyric": "Soft little answers can show us the way,",
+      "action": 5,
+      "clip": "timeline_clips/action_05.mp4"
+    },
+    {
+      "start": 129.398,
+      "end": 135.252,
+      "chapter": "THE QUIET",
+      "lyric": "Breathe with the mountain and follow the sound,",
+      "action": 1,
+      "clip": "timeline_clips/action_01.mp4"
+    },
+    {
+      "start": 135.252,
+      "end": 141.106,
+      "chapter": "THE QUIET",
+      "lyric": "Sometimes the smallest clue turns us around,",
+      "action": 5,
+      "clip": "timeline_clips/action_05.mp4"
+    },
+    {
+      "start": 141.106,
+      "end": 146.96,
+      "chapter": "THE QUIET",
+      "lyric": "Listen, and wisdom will come.",
+      "action": 7,
+      "clip": "timeline_clips/action_07.mp4"
+    },
+    {
+      "start": 146.96,
+      "end": 155.74,
+      "chapter": "THE LESSON",
+      "lyric": "When the mist is lifting, Mara smiles at Tamu’s face,",
+      "action": 6,
+      "clip": "timeline_clips/action_06.mp4"
+    },
+    {
+      "start": 155.74,
+      "end": 164.52,
+      "chapter": "THE LESSON",
+      "lyric": "“A leader first must listen, then help everyone find place.”",
+      "action": 6,
+      "clip": "timeline_clips/action_06.mp4"
+    },
+    {
+      "start": 164.52,
+      "end": 170.374,
+      "chapter": "FRIENDSHIP",
+      "lyric": "Listen to the quiet, let it brighten the day,",
+      "action": 6,
+      "clip": "timeline_clips/action_06.mp4"
+    },
+    {
+      "start": 170.374,
+      "end": 176.228,
+      "chapter": "FRIENDSHIP",
+      "lyric": "Gentle little answers have shown us the way,",
+      "action": 7,
+      "clip": "timeline_clips/action_07.mp4"
+    },
+    {
+      "start": 176.228,
+      "end": 182.082,
+      "chapter": "FRIENDSHIP",
+      "lyric": "Breathe with each other and follow the sound,",
+      "action": 7,
+      "clip": "timeline_clips/action_07.mp4"
+    },
+    {
+      "start": 182.082,
+      "end": 187.936,
+      "chapter": "FRIENDSHIP",
+      "lyric": "Wisdom was waiting wherever we found,",
+      "action": 8,
+      "clip": "timeline_clips/action_08.mp4"
+    },
+    {
+      "start": 187.936,
+      "end": 193.79,
+      "chapter": "FRIENDSHIP",
+      "lyric": "Listen, and friendship will come.",
+      "action": 8,
+      "clip": "timeline_clips/action_08.mp4"
+    },
+    {
+      "start": 193.79,
+      "end": 199.64,
+      "chapter": "THE SUMMIT",
+      "lyric": "Listen, and friendship will come.",
+      "kind": "outro",
+      "action": 7,
+      "clip": "timeline_clips/action_07.mp4"
+    },
+    {
+      "start": 199.64,
+      "end": 205.92,
+      "chapter": "THE SUMMIT",
+      "lyric": "Listen, and friendship will come.",
+      "kind": "outro",
+      "action": 8,
+      "clip": "timeline_clips/action_08.mp4"
+    }
+  ]
+}
