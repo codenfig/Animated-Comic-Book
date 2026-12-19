@@ -1,0 +1,38 @@
+{
+  "Tamu": {
+    "samples": 64,
+    "stance_samples": 41,
+    "ankle_error_max": 7.235250186318419e-05,
+    "stance_min_max": [
+      -2.4378299713134766e-05,
+      -6.690621376037598e-06
+    ]
+  },
+  "Mara": {
+    "samples": 64,
+    "stance_samples": 39,
+    "ankle_error_max": 6.488166133766881e-05,
+    "stance_min_max": [
+      -2.5287270545959473e-05,
+      -7.0035457611083984e-06
+    ]
+  },
+  "Zuri": {
+    "samples": 64,
+    "stance_samples": 40,
+    "ankle_error_max": 6.583230480623425e-05,
+    "stance_min_max": [
+      -2.5510787963867188e-05,
+      -6.943941116333008e-06
+    ]
+  },
+  "Kito": {
+    "samples": 64,
+    "stance_samples": 39,
+    "ankle_error_max": 6.169873252355479e-05,
+    "stance_min_max": [
+      -2.4627894163131714e-05,
+      -7.0035457611083984e-06
+    ]
+  }
+}

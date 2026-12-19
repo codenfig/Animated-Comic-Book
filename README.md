@@ -4,6 +4,10 @@ An animated story of listening, leadership and friendship in the East African hi
 
 ![The six characters on the mountain at sunrise](cover.jpg)
 
+## New: real 3D cast prototype
+
+[Explore the six volumetric, rigged Blender character models and seven-second motion preview](project_3d/README.md). This experimental 3D version is separate from the existing full-song 2.5D animation below.
+
 ## Watch the movie
 
 [Watch or download the complete 480p viewing copy](video/Listen_to_the_Quiet_Action_Preview.mp4).
