@@ -1,0 +1,304 @@
+{
+  "fps": 24,
+  "duration_per_shot": 6,
+  "shots": [
+    {
+      "id": 1,
+      "name": "01 Mist \u2022 walking into the mountain",
+      "start": 1,
+      "end": 144,
+      "mood": "mist",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "02 Mara calls into the echoes",
+      "start": 145,
+      "end": 288,
+      "mood": "mist",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "03 Bellbird \u2022 listening quietly",
+      "start": 289,
+      "end": 432,
+      "mood": "clear",
+      "cast": [
+        "Tamu",
+        "Mara",
+        "Pip"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "04 Silver feather \u2022 a quiet clue",
+      "start": 433,
+      "end": 576,
+      "mood": "clear",
+      "cast": [
+        "Tamu",
+        "Mara",
+        "Luma"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "05 Crossing the stepping stones \u2022 wide",
+      "start": 577,
+      "end": 720,
+      "mood": "river",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "06 Mara and Tamu share the lesson",
+      "start": 721,
+      "end": 864,
+      "mood": "warm",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "07 Friends walk to the summit",
+      "start": 865,
+      "end": 1008,
+      "mood": "warm",
+      "cast": [
+        "Zuri",
+        "Tamu",
+        "Mara",
+        "Kito",
+        "Pip",
+        "Luma"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "08 Friendship chorus and final celebration",
+      "start": 1009,
+      "end": 1152,
+      "mood": "gold",
+      "cast": [
+        "Zuri",
+        "Tamu",
+        "Mara",
+        "Kito",
+        "Pip",
+        "Luma"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "09 Stone tones \u2022 closer crossing",
+      "start": 1153,
+      "end": 1296,
+      "mood": "river",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "10 Mara smiles \u2022 a leader listens",
+      "start": 1297,
+      "end": 1440,
+      "mood": "gold",
+      "cast": [
+        "Tamu",
+        "Mara"
+      ]
+    }
+  ],
+  "river_support_stones": [
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": -1,
+      "x": -0.87375,
+      "y": 2.000084,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 1,
+      "cycle": 0,
+      "x": -1.396076,
+      "y": 1.591156,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": 0,
+      "x": -0.857815,
+      "y": 1.203443,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 1,
+      "cycle": 1,
+      "x": -1.380141,
+      "y": 0.794516,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": 1,
+      "x": -0.84188,
+      "y": 0.406802,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 1,
+      "cycle": 2,
+      "x": -1.364206,
+      "y": -0.002125,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": 2,
+      "x": -0.825945,
+      "y": -0.389838,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 1,
+      "cycle": 3,
+      "x": -1.348271,
+      "y": -0.798766,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": 3,
+      "x": -0.81001,
+      "y": -1.186479,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 1,
+      "cycle": 4,
+      "x": -1.332337,
+      "y": -1.595406,
+      "top": 0.31
+    },
+    {
+      "character": "Tamu",
+      "side": 0,
+      "cycle": 4,
+      "x": -0.794075,
+      "y": -1.98312,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 0,
+      "x": 0.811583,
+      "y": 2.122694,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 0,
+      "cycle": 0,
+      "x": 1.440026,
+      "y": 1.736785,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 1,
+      "x": 0.827518,
+      "y": 1.326054,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 0,
+      "cycle": 1,
+      "x": 1.455961,
+      "y": 0.940144,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 2,
+      "x": 0.843453,
+      "y": 0.529413,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 0,
+      "cycle": 2,
+      "x": 1.471896,
+      "y": 0.143504,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 3,
+      "x": 0.859388,
+      "y": -0.267228,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 0,
+      "cycle": 3,
+      "x": 1.487831,
+      "y": -0.653137,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 4,
+      "x": 0.875323,
+      "y": -1.063868,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 0,
+      "cycle": 4,
+      "x": 1.503766,
+      "y": -1.449778,
+      "top": 0.31
+    },
+    {
+      "character": "Mara",
+      "side": 1,
+      "cycle": 5,
+      "x": 0.891258,
+      "y": -1.860509,
+      "top": 0.31
+    }
+  ]
+}

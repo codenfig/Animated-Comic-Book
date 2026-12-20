@@ -11,3 +11,8 @@ action_final_segments/
 
 video/Listen_to_the_Quiet_Action.mp4
 video/*.mp4.tmp
+
+project_3d/full_song/frames/
+project_3d/full_song/checks/
+project_3d/full_song/video/Listen_to_the_Quiet_3D_Full.mp4
+project_3d/full_song/video/*.mp4.tmp

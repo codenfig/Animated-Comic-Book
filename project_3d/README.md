@@ -1,5 +1,7 @@
 # Listen to the Quiet — volumetric character prototype
 
+**The complete 3D song film is now in [full_song](full_song/README.md).** The short prototype remains available below.
+
 A separate 3D proof of concept, based on the six user-provided T-pose character references in the original project's cast folder. The existing complete 2.5D film is preserved.
 
 - Six original **solid mesh characters** with dimensional heads, eyes, limbs, accessories, shell, ears, trunk, horns, feathers and fairy wings.

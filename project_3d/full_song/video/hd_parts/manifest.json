@@ -1,0 +1,42 @@
+{
+  "filename": "Listen_to_the_Quiet_3D_Full.mp4",
+  "size": 36712766,
+  "sha256": "b254aec5b9cc68e1ec74527fa9c6febce275c5e137393738ba07881476e177cf",
+  "parts": [
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part00",
+      "size": 6000000,
+      "sha256": "f4096ed457d92f60bfcac1dea78037b8855f54543f5a980224ad18ced4ae42c1"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part01",
+      "size": 6000000,
+      "sha256": "387f61e3c96c959defa9b8e3ca67bc5d7821a5aea23ec892cab749c1150c1deb"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part02",
+      "size": 6000000,
+      "sha256": "3b397ca31016fd52f395d8c3c6afc9c682c0889d82236904aad874f745d628f9"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part03",
+      "size": 6000000,
+      "sha256": "0d6902b078eed7b8b1cb6f31d8608d509cc7ef900ec594e24a1867cfff0c8999"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part04",
+      "size": 6000000,
+      "sha256": "8743fe47ff3ad5c7ab717e51cc820f2ad1767a1c09576486d6a9c390a842d0bf"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part05",
+      "size": 6000000,
+      "sha256": "159e6ad53e256157522ab9f28b7398f30f5a3d2ed815a2136c8dd215846354b6"
+    },
+    {
+      "name": "Listen_to_the_Quiet_3D_Full.part06",
+      "size": 712766,
+      "sha256": "c7ef048e1864d76d0b013f787a6114b3ca1780bce98a06085fc0a50ad3505d16"
+    }
+  ]
+}

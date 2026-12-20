@@ -4,7 +4,11 @@ An animated story of listening, leadership and friendship in the East African hi
 
 ![The six characters on the mountain at sunrise](cover.jpg)
 
-## New: real 3D cast prototype
+## Complete song in 3D
+
+[Watch the full 3D animated comic and open the new editable Blender project](project_3d/full_song/README.md). This is the new complete-song version, using the approved modeled cast, ten animated 3D action shots, grounded stepping-stone crossing, and the original full song.
+
+## Real 3D cast prototype
 
 [Explore the six volumetric, rigged Blender character models and seven-second motion preview](project_3d/README.md). This experimental 3D version is separate from the existing full-song 2.5D animation below.
 
