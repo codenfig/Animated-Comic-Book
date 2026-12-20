@@ -1,0 +1,72 @@
+{
+  "status": "complete draft; 31 lyric cues and the original song, with 7 unique completed timeline cues and retimed/reframed enhanced 3D motion elsewhere",
+  "cue_count": 31,
+  "frame_count": 4942,
+  "cue_kinds": {
+    "unique-completed-cue": 7,
+    "retimed-enhanced-action": 22,
+    "reframed-river-action": 2
+  },
+  "master": {
+    "file": "Listen_to_the_Quiet_Enhanced_Draft_720p.mp4",
+    "sha256": "1162cc2494ff9c7f29bafece31a431b6f5655b67e853ee49c1a30b12003cf02b",
+    "bytes": 69046787,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "r_frame_rate": "24/1",
+          "duration": "205.916667",
+          "nb_frames": "4942"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "duration": "205.909000",
+          "nb_frames": "9653"
+        }
+      ],
+      "format": {
+        "duration": "205.916667",
+        "size": "69046787"
+      }
+    }
+  },
+  "compact": {
+    "file": "Listen_to_the_Quiet_Enhanced_Draft_480p.mp4",
+    "sha256": "55743e8cc2e8309e1f54edd8344e60376a7e01025b2e14f856ccc9e1f5311c4a",
+    "bytes": 6800269,
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 854,
+          "height": 480,
+          "r_frame_rate": "24/1",
+          "duration": "205.875000",
+          "nb_frames": "4942"
+        },
+        {
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "duration": "205.909000",
+          "nb_frames": "9653"
+        }
+      ],
+      "format": {
+        "duration": "205.909000",
+        "size": "6800269"
+      }
+    }
+  },
+  "source_audio_sha256": "9cf29fa8662d72ce93dbd736a32f20606b06f8ecc4d23e20d3b7c8c389f8a049",
+  "master_decode": "decoded fully during compact encoding with ffmpeg -xerror",
+  "compact_decode": "decoded successfully with ffmpeg -xerror",
+  "facial_timing": "Approximate; no forced alignment; reused clips retain source motion timing."
+}

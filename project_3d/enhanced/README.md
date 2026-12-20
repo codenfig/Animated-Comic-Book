@@ -2,6 +2,26 @@
 
 This is a **new, editable full-song Blender project**, keeping the six original handcrafted 3D character models and the earlier full-song revision intact. The enhanced scene contains **4,942 live 3D frames at 24 fps** (205.92 seconds) with 31 lyric/camera markers. All footage rendered from the scene is original geometry and armatures, not moving images.
 
+## Full-song rendered draft (user-approved faster delivery)
+
+The full-song draft covers the original 3:26 recording, 31 lyric cues, and 4,942 frames at 24 fps. It uses seven uniquely rendered full-timeline cues, 22 re-used/retimed enhanced 3D action clips, and two closer reframings of the enhanced river crossing. All footage is actual enhanced 3D animation; the repeated visual action does not have new per-cue facial timing. Captions and source audio follow the original song timeline. This is a **draft**, not the completed unique-frame render.
+
+- [Direct smaller MP4 (480p)](Listen_to_the_Quiet_Enhanced_Draft_480p.mp4)
+- [720p master parts and reconstruction instructions](draft_720p_parts/README.md)
+- [Per-cue source and timing map](draft_source_map.json)
+- [Render and playback verification](draft_video_verification.json)
+- [Unique render checkpoint](full_render_checkpoint.json): 321 of 1,245 planned native 3D samples were completed before switching to the requested quicker draft. The raw cache remains in the authoring workspace, not in the repository.
+
+The editable `Listen_to_the_Quiet_Enhanced.blend` still contains the complete 4,942-frame 3D animation timeline and per-cue facial channels, so a native full render can be produced without re-using rendered shots. For a CPU-friendly 6-sample/s unique render, run these commands in separate terminals in the enhanced project directory. The renderer resumes matching completed triples.
+
+```bash
+FULL=1 STEP=4 WIDTH=640 SAMPLES=3 SHARD_COUNT=2 SHARD_INDEX=0 blender -b Listen_to_the_Quiet_Enhanced.blend -t 4 --python render_enhanced.py
+FULL=1 STEP=4 WIDTH=640 SAMPLES=3 SHARD_COUNT=2 SHARD_INDEX=1 blender -b Listen_to_the_Quiet_Enhanced.blend -t 4 --python render_enhanced.py
+python assemble_full_cpu.py --live --workers 2 --encode-workers 1
+```
+
+For maximum quality, render every frame with the full-quality GPU instructions further below. On a fresh checkout, rendered cache folders must first be regenerated. `assemble_full_draft.py` documents the faster draft assembly from locally rendered full/review clips.
+
 ## Rendered review
 
 The 14-second review montage includes walking in mist, stepping-stone crossing, Mara’s lesson and the six-character friendship chorus, using corresponding original song excerpts. [Review video](Listen_to_the_Quiet_Enhanced_Review.mp4). [River](review_stills/river_crossing.jpg) · [Close-up](review_stills/leadership_closeup.jpg) · [Ensemble](review_stills/friendship_chorus.jpg).

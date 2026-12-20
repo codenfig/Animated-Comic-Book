@@ -1,0 +1,201 @@
+{
+  "status": "paused in favor of user-approved draft",
+  "render_settings": {
+    "step": 4,
+    "fps": 24,
+    "width": 640,
+    "samples": 3
+  },
+  "completed_samples": 321,
+  "planned_samples": 1245,
+  "encoded_cues": 7,
+  "cue_progress": [
+    {
+      "cue": 0,
+      "total": 39,
+      "completed_triples": 39,
+      "encoded_clip": true
+    },
+    {
+      "cue": 1,
+      "total": 53,
+      "completed_triples": 53,
+      "encoded_clip": true
+    },
+    {
+      "cue": 2,
+      "total": 53,
+      "completed_triples": 53,
+      "encoded_clip": true
+    },
+    {
+      "cue": 3,
+      "total": 35,
+      "completed_triples": 35,
+      "encoded_clip": true
+    },
+    {
+      "cue": 4,
+      "total": 36,
+      "completed_triples": 36,
+      "encoded_clip": true
+    },
+    {
+      "cue": 5,
+      "total": 35,
+      "completed_triples": 35,
+      "encoded_clip": true
+    },
+    {
+      "cue": 6,
+      "total": 36,
+      "completed_triples": 31,
+      "encoded_clip": false
+    },
+    {
+      "cue": 7,
+      "total": 35,
+      "completed_triples": 35,
+      "encoded_clip": true
+    },
+    {
+      "cue": 8,
+      "total": 53,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 9,
+      "total": 53,
+      "completed_triples": 4,
+      "encoded_clip": false
+    },
+    {
+      "cue": 10,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 11,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 12,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 13,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 14,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 15,
+      "total": 53,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 16,
+      "total": 53,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 17,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 18,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 19,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 20,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 21,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 22,
+      "total": 53,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 23,
+      "total": 53,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 24,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 25,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 26,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 27,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 28,
+      "total": 36,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 29,
+      "total": 35,
+      "completed_triples": 0,
+      "encoded_clip": false
+    },
+    {
+      "cue": 30,
+      "total": 38,
+      "completed_triples": 0,
+      "encoded_clip": false
+    }
+  ],
+  "note": "The raw rendered checkpoint exists in the working environment only; the editable .blend and scripts are committed to the repository."
+}
