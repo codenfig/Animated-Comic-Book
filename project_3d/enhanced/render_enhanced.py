@@ -7,7 +7,7 @@ import bpy,json,os
 from pathlib import Path
 R=Path(bpy.data.filepath).parent;s=bpy.context.scene
 cues=json.loads((R/'enhancement_report.json').read_text())['full_song_cues']
-full=os.environ.get('FULL','0')=='1'; step=int(os.environ.get('STEP','3')); width=int(os.environ.get('WIDTH','768')); samples=int(os.environ.get('SAMPLES','7'))
+full=os.environ.get('FULL','0')=='1'; native=os.environ.get('NATIVE_DENOISE','0')=='1'; step=int(os.environ.get('STEP','3')); width=int(os.environ.get('WIDTH','768')); samples=int(os.environ.get('SAMPLES','7'))
 segments=[]
 for i,c in enumerate(cues):
  if full:segments.append(dict(cue=i,first=c['first'],last=c['last'],lyric=c['lyric'],chapter=c['chapter']))
@@ -15,8 +15,20 @@ for i,c in enumerate(cues):
   start=c['first']+18
   segments.append(dict(cue=i,first=start,last=min(start+83,c['last']),lyric=c['lyric'],chapter=c['chapter']))
 folder=R/('full_frames' if full else 'review_frames');folder.mkdir(exist_ok=True)
-(folder/'segments.json').write_text(json.dumps({'step':step,'fps':24,'segments':segments},indent=2))
-s.cycles.samples=samples;s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=False;s.cycles.max_bounces=3
+(folder/'segments.json').write_text(json.dumps({'step':step,'fps':24,'native_denoise':native,'segments':segments},indent=2))
+s.cycles.samples=samples;s.cycles.use_denoising=native;s.cycles.use_adaptive_sampling=False;s.cycles.max_bounces=3
+if os.environ.get('GPU','0')=='1':
+    # Explicitly opt into an available Cycles compute device on a local workstation.
+    prefs=bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX','CUDA','HIP','METAL','ONEAPI'):
+        try:
+            prefs.compute_device_type=kind;prefs.get_devices()
+            devices=[d for d in prefs.devices if d.type!='CPU']
+            if devices:
+                for d in prefs.devices:d.use=d.type!='CPU'
+                s.cycles.device='GPU';print('CYCLES GPU',kind,[d.name for d in devices],flush=True);break
+        except Exception:continue
+    else:print('No supported GPU available; using CPU.',flush=True)
 s.render.resolution_x=width;s.render.resolution_y=round(width*549/1240/2)*2;s.render.resolution_percentage=100
 s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=95;s.render.use_persistent_data=True
 s.view_layers[0].cycles.denoising_store_passes=True;s.use_nodes=True;nodes=s.node_tree.nodes;nodes.clear()

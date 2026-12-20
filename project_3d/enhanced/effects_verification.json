@@ -1,0 +1,63 @@
+{
+  "frame_end": 4942,
+  "fps": 24,
+  "camera_markers": 31,
+  "audio_valid": true,
+  "audio_name": "Listen_to_the_Quiet.mp3",
+  "audio_strip_frames": 4942,
+  "pose_assets": [
+    "Kito \u2022 friendship chorus",
+    "Luma \u2022 hovering clue",
+    "Mara \u2022 calls",
+    "Mara \u2022 listening leader",
+    "Pip \u2022 singing wingbeat",
+    "Tamu \u2022 grounded stride",
+    "Tamu \u2022 river foothold",
+    "Zuri \u2022 planted stride"
+  ],
+  "water_vertex_count": 9715,
+  "water_in_motion_vertices": 9690,
+  "water_max_surface_delta": 0.09613827615976334,
+  "water_max_height": 0.1269170045852661,
+  "support_top": 0.31,
+  "geometry_instances": [
+    2441,
+    2441
+  ],
+  "facial_channels": {
+    "Tamu": {
+      "keyframes": 4942,
+      "min": 0.0030000093393027782,
+      "max": 0.3889999985694885
+    },
+    "Mara": {
+      "keyframes": 4942,
+      "min": 0.0030000153928995132,
+      "max": 0.3889999985694885
+    },
+    "Zuri": {
+      "keyframes": 4942,
+      "min": 0.0030000002589076757,
+      "max": 0.3889999985694885
+    },
+    "Kito": {
+      "keyframes": 4942,
+      "min": 0.0030000002589076757,
+      "max": 0.3889999985694885
+    },
+    "Pip": {
+      "keyframes": 4942,
+      "min": 0.0030000002589076757,
+      "max": 0.3889999985694885
+    },
+    "Luma": {
+      "keyframes": 4942,
+      "min": 0.0030000002589076757,
+      "max": 0.3889999985694885
+    }
+  },
+  "cameras": [
+    "CAM 05 Crossing the stepping stones \u2022 wide",
+    "CAM 05 Crossing the stepping stones \u2022 wide"
+  ]
+}
